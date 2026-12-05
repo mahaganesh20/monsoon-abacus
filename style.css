@@ -1,0 +1,271 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #102c3b, #176b67);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 850px;
+    margin: auto;
+    background: rgba(8, 30, 43, 0.95);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #f6d365;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #c8e6e9;
+}
+
+.game-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.info-card {
+    background: #204858;
+    padding: 15px 8px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info-card span {
+    display: block;
+    color: #b7dce4;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.info-card strong {
+    font-size: 22px;
+    color: #f6d365;
+}
+
+.weather {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.water-bar {
+    flex: 1;
+    min-width: 100px;
+    height: 18px;
+    background: #102c3b;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #5b9eae;
+}
+
+#water-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(to right, #42c8e8, #1678e5);
+    transition: width 0.3s;
+}
+
+#water-text {
+    font-weight: bold;
+    color: #80deea;
+}
+
+.instructions {
+    background: #173b4b;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.instructions h3 {
+    color: #f6d365;
+    margin-bottom: 8px;
+}
+
+.board-wrapper {
+    overflow-x: auto;
+    padding: 10px 0;
+}
+
+.target-row,
+.sum-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(48px, 1fr));
+    gap: 8px;
+    min-width: 300px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.target-row div,
+.sum-row div {
+    padding: 10px 4px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.target-row div {
+    background: #c59b42;
+    color: #102c3b;
+}
+
+.sum-row div {
+    background: #204858;
+    color: #f6d365;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(48px, 1fr));
+    gap: 8px;
+    min-width: 300px;
+    background: #102c3b;
+    padding: 12px;
+    border-radius: 15px;
+    border: 2px solid #4d8996;
+}
+
+.cell {
+    height: 65px;
+    background: #1c4655;
+    border: 1px solid #477786;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.bead {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 3px solid #ffe9a8;
+    background: linear-gradient(135deg, #f6d365, #c58b2c);
+    color: #35270b;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s;
+}
+
+.bead:hover {
+    transform: scale(1.12);
+}
+
+.bead.empty {
+    background: #254c5a;
+    border: 2px dashed #507987;
+    box-shadow: none;
+    color: #7399a3;
+}
+
+.cell.correct {
+    background: #235b4d;
+    border-color: #6de0a5;
+}
+
+.cell.overloaded {
+    background: #713b40;
+    border-color: #ff7777;
+}
+
+.message {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #204858;
+    border-radius: 10px;
+    color: #f6d365;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #f6d365;
+    color: #102c3b;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #ffe9a8;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background: #526b73;
+    color: #a7bdc3;
+    cursor: not-allowed;
+}
+
+footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #9abac3;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .info-card strong {
+        font-size: 18px;
+    }
+
+    .cell {
+        height: 55px;
+    }
+
+    .bead {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+}
