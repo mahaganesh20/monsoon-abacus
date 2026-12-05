@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monsoon Abacus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+
+        <header>
+            <h1>🌧️ Monsoon Abacus</h1>
+            <p>Balance the terrace sluices before the monsoon floods!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-card">
+                <span>Level</span>
+                <strong id="level">1</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Score</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Moves</span>
+                <strong id="moves">0</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Gravity</span>
+                <strong id="gravity">↓ Down</strong>
+            </div>
+        </div>
+
+        <div class="weather">
+            <span>🌊 Monsoon Runoff</span>
+            <div class="water-bar">
+                <div id="water-fill"></div>
+            </div>
+            <span id="water-text">0 / 100</span>
+        </div>
+
+        <div class="instructions">
+            <h3>How to Play</h3>
+            <p>
+                Click a bead to slide it one space in the current
+                gravity direction. Reach the target sum in every
+                column before the water overflows.
+            </p>
+            <p>
+                Gravity rotates clockwise after every 5 moves.
+            </p>
+        </div>
+
+        <div class="board-wrapper">
+            <div id="target-row" class="target-row"></div>
+            <div id="game-board" class="game-board"></div>
+            <div id="sum-row" class="sum-row"></div>
+        </div>
+
+        <div class="message" id="message">
+            Balance all columns to win!
+        </div>
+
+        <div class="buttons">
+            <button id="restart-btn">🔄 Restart</button>
+            <button id="next-btn" disabled>➡️ Next Level</button>
+        </div>
+
+        <footer>
+            <p>G1562 • Resource Management • Easy</p>
+        </footer>
+
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
